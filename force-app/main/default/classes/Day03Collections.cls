@@ -5,54 +5,40 @@ public with sharing class Day03Collections {
     */
     public static void listBasics(){
         List<String> employeeNames = new List<String>();
-
         employeeNames.add('Rahul');
-        employeeNames.add('Priya');
         employeeNames.add('Amit');
+        employeeNames.add('Priya');
 
-        System.debug(employeeNames);
+        System.debug('employeeNames: ' + employeeNames);
     }
 
     public static void practiceEmployeeList(){
         List<String> employeeNames;
         employeeNames = new List<String>();
 
-        //add employees to the list
         employeeNames.add('Rahul');
-        employeeNames.add('Priya');
         employeeNames.add('Amit');
+        employeeNames.add('Priya');
         employeeNames.add('Sneha');
 
-        // print all employees
-        System.debug('List of employees: '+employeeNames);
-
-        // print number of employees
-        System.debug('Number of employees: ' + employeeNames.size());
-
-        // print second employee in the list
-        System.debug('Second employee in the list: ' + employeeNames.get(1));
-
-        //gets List index out of bounds exception
-        //System.debug('Second employee in the list: ' + employeeNames.get(4));
+        System.debug('List of employees  ' + employeeNames);
+        System.debug('Number of employees in the list: '+ employeeNames.size());
+        System.debug('Second employee in the list: '+ employeeNames.get(1));
     }
 
     public static void practiceEmployeeLoop(){
         List<String> employeeNames;
         employeeNames = new List<String>();
 
-        //add employees to the list
         employeeNames.add('Rahul');
-        employeeNames.add('Priya');
         employeeNames.add('Amit');
+        employeeNames.add('Priya');
         employeeNames.add('Sneha');
 
-        System.debug('List of employees: ');
-
-        //use enhanced for loop to print each employee individually
         for(String employee : employeeNames){
             System.debug(employee);
             if(employee == 'Amit'){
-                System.debug('Amit is a Salesforce Developer');
+                System.debug(employee + ' is a Salesforce Developer');
             }
         }
     }
@@ -73,55 +59,51 @@ public with sharing class Day03Collections {
     */
 
     public static void practiceDepartmentSet(){
+        //Unique departments: {Finance, HR, IT, Sales} --> Order is not preserved
         Set<String> departments;
         departments = new Set<String>();
 
-        departments.add('Sales');
-        departments.add('Finance');
-        departments.add('Sales');
-        departments.add('Support');
         departments.add('IT');
+        departments.add('IT');
+        departments.add('Finance');
+        departments.add('HR');
+        departments.add('Sales');
 
-        System.debug('Unique number of departments: ' + departments.size());
-        System.debug('Departments: ');
-        for(String department : departments){
-            System.debug(department);
-        }
+        System.debug('Unique departments: '+ departments);
     }
 
     public static void practiceDepartmentOperations(){
         
+        //Contains()
+        //Remove()
         // Declare a set of strings to hold department names
         Set<String> departments;
         departments = new Set<String>();
 
-        // Add department names to the set
-        departments.add('Sales');
-        departments.add('Finance');
-        departments.add('Sales');
-        departments.add('Support');
         departments.add('IT');
+        departments.add('IT');
+        departments.add('Finance');
+        departments.add('HR');
+        departments.add('Sales');
 
-        // Check if 'Finance' department exists in the set
+        System.debug('Unique departments: '+ departments);
+
         if(departments.contains('Finance')){
             System.debug('Finance department exists');
-        } else {
+        }else{
             System.debug('Finance department does not exist');
         }
 
-        // 
-        if(departments.remove('Support')){
-            System.debug('Support department removed');
-        } else {
-            System.debug('Support department does not exist');
+        if(departments.remove('IT')){
+            System.debug('IT department has been removed');
+        }else{
+            System.debug('IT department does not exist');
         }
 
-        // Print the remaining number of departments and their names
-        System.debug('Remaining number of departments: ' +  departments.size());
+        System.debug('Remaining number of departments: '+ departments.size());
 
-        // Print the remaining departments
-        System.debug('Remaining Departments: ');
-        for(String department : departments){
+        System.debug('Remaining departments: ');
+        for(String department: departments){
             System.debug(department);
         }
     }
@@ -131,14 +113,34 @@ public with sharing class Day03Collections {
      */
 
      public static void mapBasics(){
-        Map<Integer, String> employeeMap = new Map<Integer, String>();
 
-        employeeMap.put(101, 'Rahul');
-        employeeMap.put(102, 'Priya');
-        employeeMap.put(103, 'Amit');
+        /**
+        Employee Map: {101=Amit, 102=Sneha, 103=Raju, 104=Priya, 105=Anitha}
+        */
+        Map<Integer, String> employeeMap;
+        employeeMap = new Map<Integer, String>();
 
-        System.debug(employeeMap);
-        System.debug('Employee with ID 102: ' + employeeMap.get(102));
+        employeeMap.put(101, 'Amit');
+        employeeMap.put(102, 'Sneha');
+        employeeMap.put(103, 'Raju');
+        employeeMap.put(104, 'Priya');
+        employeeMap.put(105, 'Anitha');
+
+        System.debug('Employee Map: '+ employeeMap);
+
+        // Employee with 102 id: Sneha
+        System.debug('Employee with 102 id: '+ employeeMap.get(102));
+        employeeMap.put(null, 'Shiva');
+
+        // Current employee map: {null=Shiva, 101=Amit, 102=Sneha, 103=Raju, 104=Priya, 105=Anitha}
+        System.debug('Current employee map: '+ employeeMap);
+
+        employeeMap.put(null, 'Sena');
+        // Shiva is replaced with Sneha
+        // Current employee map: {null=Sena, 101=Amit, 102=Sneha, 103=Raju, 104=Priya, 105=Anitha}
+        System.debug('Current employee map: '+ employeeMap);
+
+        System.debug('Map size: '+ employeeMap.size());
      }
 
      public static void practiceEmployeeMap(){

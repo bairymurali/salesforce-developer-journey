@@ -6,6 +6,8 @@
 // Day02Loops.identifyEvenOddNumbersUsingMod();
 // Day02Loops.printMultiplicationTable();
 // Day02Loops.basicNestedForLoop();
-// Day02Loops.printMultipleTables();
+Day02Loops.printMultipleTables();
+// Day02Loops.basicWhileLoop();
 // Day02Loops.calculateSavingsGoal();
-Day02Loops.simulateATMWithdrawals();
+// Day02Loops.basicDoWhileLoop();
+// Day02Loops.simulateATMWithdrawals();
