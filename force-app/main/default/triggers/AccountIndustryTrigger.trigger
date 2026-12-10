@@ -46,6 +46,7 @@ trigger AccountIndustryTrigger on Account (before insert, after insert) {
 
 // Below version of trigger contains logic for before insert, after insert, and before update events. Especially focus on the before update part
 
+/*
 trigger AccountIndustryTrigger on Account (before insert, after insert, before update) {
 
     System.debug('===== TRIGGER EXECUTION STARTED =====');
@@ -111,4 +112,12 @@ trigger AccountIndustryTrigger on Account (before insert, after insert, before u
     }
 
     System.debug('===== TRIGGER EXECUTION COMPLETED =====');
+}
+
+*/
+
+trigger AccountIndustryTrigger on Account (before insert, before update) {
+    if(Trigger.isBefore) {
+        Day09AccountIndustryTriggerHandler.handleBefore(Trigger.new);
+    }
 }
